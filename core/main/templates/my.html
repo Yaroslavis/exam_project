@@ -1,0 +1,26 @@
+{% extends 'base.html' %} {% block title %}Мои заявки{% endblock %} {% block content %}
+<h5 class="text-center mb-3">Мои заявки</h5>
+
+{% for a in apps %}
+<div class="bg-light rounded p-2 mb-2">
+    <p class="mb-1"><b>{{ a.course_name }}</b></p>
+    <p class="mb-1 small">Дата начала: {{ a.start_date }}</p>
+    <p class="mb-1 small">Оплата: {{ a.payment_method }}</p>
+    <p class="mb-1 small">Статус: {{ a.status }}</p>
+
+    {% if a.status == "Обучение завершено" %}
+    <hr class="my-2">
+    <form method="post" action="">
+        {% csrf_token %}
+        <input type="hidden" name="application_id" value="{{ a.id }}">
+        <label class="form-label small">Отзыв о качестве обучения</label>
+        <textarea name="feedback" class="form-control form-control-sm mb-1" rows="2">{{ a.feedback }}</textarea>
+        <button class="btn btn-outline-secondary btn-sm w-100">
+                    Сохранить отзыв
+                </button>
+    </form>
+    {% endif %}
+</div>
+{% empty %}
+<p>У вас пока нет заявок.</p>
+{% endfor %} {% endblock %}

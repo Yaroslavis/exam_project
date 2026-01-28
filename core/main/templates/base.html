@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}Корочки.есть{% endblock %}</title>
+
+    <!-- Bootstrap (на экзамене заменишь на локальный файл, сейчас можно CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f0f0f0;
+        }
+        /* Рамка смартфона 390x844 */
+        
+        .phone-frame {
+            width: 390px;
+            min-height: 844px;
+            background: #fff;
+            margin: 0 auto;
+            padding: 0;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .app-header {
+            padding: 10px 15px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .app-title {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .app-nav a {
+            font-size: 13px;
+            text-decoration: none;
+            margin-left: 8px;
+        }
+        
+        .app-content {
+            padding: 12px;
+            overflow-y: auto;
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="phone-frame">
+
+        <!-- Верхнее меню -->
+        <div class="app-header">
+            <div class="app-title">Корочки.есть</div>
+
+            <div class="app-nav">
+                {% if user.is_authenticated %}
+                <a href="/" class="text-primary">Главная</a>
+                <a href="/create/" class="text-primary">Заявка</a>
+                <a href="/my/" class="text-primary">Мои</a>
+                <a href="/logout/" class="text-danger">Выход</a> {% else %}
+                <a href="/" class="text-primary">Главная</a>
+                <a href="/register/" class="text-primary">Регистрация</a>
+                <a href="/accounts/login/" class="text-primary">Вход</a> {% endif %}
+            </div>
+        </div>
+
+        <!-- Контент -->
+        <div class="app-content">
+            {% block content %}{% endblock %}
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
